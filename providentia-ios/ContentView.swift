@@ -1,10 +1,20 @@
-import Playgrounds
 import SwiftUI
 
 struct ContentView: View {
     var body: some View {
-        Text("Hello, world!")
-            .padding()
+        TabView {
+            Tab("Dashboard", systemImage: "house") {
+                DashboardView()
+            }
+
+            Tab("Gain History", systemImage: "chart.bar") {
+                GainHistoryView()
+            }
+
+            Tab("Profile", systemImage: "person") {
+                ProfileView()
+            }
+        }
     }
 }
 
