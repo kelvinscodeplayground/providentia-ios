@@ -1,5 +1,5 @@
-import SwiftUI
 import Playgrounds
+import SwiftUI
 
 struct ContentView: View {
     var body: some View {
@@ -10,8 +10,4 @@ struct ContentView: View {
 
 #Preview {
     ContentView()
-}
-
-#Playground {
-    _ = 1 + 2
 }
