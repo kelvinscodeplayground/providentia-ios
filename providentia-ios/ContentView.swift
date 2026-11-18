@@ -1,6 +1,8 @@
 import SwiftUI
 
 struct ContentView: View {
+    @State private var needInit: Bool = false
+
     var body: some View {
         TabView {
             Tab("Dashboard", systemImage: "house") {
@@ -14,6 +16,13 @@ struct ContentView: View {
             Tab("Profile", systemImage: "person") {
                 ProfileView()
             }
+        }
+        .fullScreenCover(isPresented: $needInit) {
+            NeedInitView()
+        }
+        .task {
+            try? await Task.sleep(for: .seconds(5))
+            needInit = true
         }
     }
 }
