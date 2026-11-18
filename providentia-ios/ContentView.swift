@@ -1,7 +1,5 @@
 import SwiftUI
 
-let baseUrl = "http://localhost:21007"
-
 struct ContentView: View {
     @State private var needInit: Bool = false
 
@@ -28,7 +26,7 @@ struct ContentView: View {
     }
 
     private func checkHealth() async {
-        guard let url = URL(string: "\(baseUrl)/api/healthcheck") else { return }
+        let url = AppConstants.baseURL.appendingPathComponent("healthcheck")
         var request = URLRequest(url: url)
         request.httpMethod = "GET"
 
