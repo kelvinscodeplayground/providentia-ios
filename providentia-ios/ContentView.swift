@@ -28,6 +28,9 @@ struct ContentView: View {
         .task {
             await checkHealth()
         }
+        .onChange(of: authUserStore.isLoggedIn) { _, isLoggedIn in
+            if !isLoggedIn { showLogin = true }
+        }
     }
 
     private func checkHealth() async {
