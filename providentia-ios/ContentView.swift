@@ -1,7 +1,9 @@
 import SwiftUI
 
 struct ContentView: View {
+    @Environment(AuthUserStore.self) var authUserStore
     @State private var needInit: Bool = false
+    @State private var showLogin: Bool = false
 
     var body: some View {
         TabView {
@@ -19,6 +21,9 @@ struct ContentView: View {
         }
         .fullScreenCover(isPresented: $needInit) {
             NeedInitView()
+        }
+        .fullScreenCover(isPresented: $showLogin) {
+            LoginView()
         }
         .task {
             await checkHealth()
@@ -44,6 +49,10 @@ struct ContentView: View {
                 return
             }
             needInit = !healthcheckResponse.data.initialized
+
+            if !authUserStore.isLoggedIn {
+                showLogin = true
+            }
         } catch {
             print("Error checking health: \(error)")
         }
@@ -52,4 +61,5 @@ struct ContentView: View {
 
 #Preview {
     ContentView()
+        .environment(AuthUserStore())
 }

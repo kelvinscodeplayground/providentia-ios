@@ -6,7 +6,7 @@ import SwiftUI
     var body: some Scene {
         WindowGroup {
             ContentView()
+                .environment(authUserStore)
         }
-        .environment(authUserStore)
     }
 }
