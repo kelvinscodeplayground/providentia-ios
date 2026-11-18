@@ -10,6 +10,7 @@ struct ProfileView: View {
                     Image(systemName: "person.circle")
                         .resizable()
                         .frame(width: 80, height: 80)
+                        .padding(.top, 40)
                     Text(authUserStore.username ?? "Unknown User")
                         .font(.title)
                 }
