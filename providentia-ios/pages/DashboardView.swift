@@ -1,6 +1,7 @@
 import SwiftUI
 
 struct DashboardView: View {
+    @Environment(AuthUserStore.self) private var authUserStore
     @State private var loadState: LoadState = .idle
     @State private var overviewData: OverviewApiResponse? = nil
 
@@ -22,10 +23,23 @@ struct DashboardView: View {
         NavigationStack {
             VStack {
                 VStack {
-                    Text("Total Magia Stone: \(overviewData?.total ?? 0)")
-                        .font(.title)
-                        .padding()
+                    HStack {
+                        Text("Total: ")
+                        Text(overviewData?.total.formatted() ?? "-")
+                    }
+
+                    HStack {
+                        Text("Free: ")
+                        Text(overviewData?.free.formatted() ?? "-")
+                    }
+
+                    HStack {
+                        Text("Paid: ")
+                        Text(overviewData?.paid.formatted() ?? "-")
+                    }
                 }
+
+                Spacer()
             }
             .navigationTitle("Dashboard")
             .sheet(isPresented: isSheetPresented) {
@@ -75,6 +89,7 @@ struct DashboardView: View {
         } catch Net.NetError.unauthorized {
             // Net already routes to login; don't show the error sheet.
             loadState = .idle
+            await authUserStore.logout()
         } catch {
             loadState = .error("Failed to load dashboard. Please try again.")
         }
