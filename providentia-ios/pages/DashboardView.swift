@@ -89,7 +89,6 @@ struct DashboardView: View {
         } catch Net.NetError.unauthorized {
             // Net already routes to login; don't show the error sheet.
             loadState = .idle
-            await authUserStore.logout()
         } catch {
             loadState = .error("Failed to load dashboard. Please try again.")
         }

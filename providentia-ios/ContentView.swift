@@ -2,31 +2,37 @@ import SwiftUI
 
 struct ContentView: View {
     @Environment(AuthUserStore.self) var authUserStore
+    @State private var isCheckingHealth: Bool = false
     @State private var needInit: Bool = false
     @State private var showLogin: Bool = false
+    
 
     var body: some View {
-        TabView {
-            Tab("Dashboard", systemImage: "house") {
-                DashboardView()
-            }
+        Group {
+            if isCheckingHealth {
+                ProgressView()
+            } else if needInit {
+                NeedInitView()
+            } else if showLogin || !authUserStore.isLoggedIn {
+                LoginView()
+            } else {
+                TabView {
+                    Tab("Dashboard", systemImage: "house") {
+                        DashboardView()
+                    }
 
-            Tab("Gain History", systemImage: "chart.bar") {
-                GainHistoryView()
-            }
+                    Tab("Gain History", systemImage: "chart.bar") {
+                        GainHistoryView()
+                    }
 
-            Tab("Profile", systemImage: "person") {
-                ProfileView()
+                    Tab("Profile", systemImage: "person") {
+                        ProfileView()
+                    }
+                }
+                .task {
+                    await checkHealth()
+                }
             }
-        }
-        .fullScreenCover(isPresented: $needInit) {
-            NeedInitView()
-        }
-        .fullScreenCover(isPresented: $showLogin) {
-            LoginView()
-        }
-        .task {
-            await checkHealth()
         }
         .onChange(of: authUserStore.isLoggedIn) { _, isLoggedIn in
             if !isLoggedIn { showLogin = true }

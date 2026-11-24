@@ -20,11 +20,12 @@ final class AuthUserStore {
 
     func logout() async {
         // Tell the server to clear/revoke, ignoring failures
-        var req = URLRequest(url: baseURL.appendingPathComponent("logout"))
+        var req = URLRequest(url: baseURL.appendingPathComponent("auth/logout"))
         req.httpMethod = "POST"
         _ = try? await Net.session.data(for: req)
 
         // Make sure nothing is left locally
+        print(HTTPCookieStorage.shared.cookies)
         HTTPCookieStorage.shared.cookies(for: baseURL)?.forEach {
             HTTPCookieStorage.shared.deleteCookie($0)
         }
