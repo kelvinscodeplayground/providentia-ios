@@ -36,7 +36,7 @@ final class AuthUserStore {
 
     private static func hasValidRefreshCookie(for url: URL) -> Bool {
         let cookies = HTTPCookieStorage.shared.cookies(for: url) ?? []
-        guard let refresh = cookies.first(where: { $0.name == "refreshToken" }) else {
+        guard let refresh = cookies.first(where: { $0.name == "refresh" }) else {
             return false
         }  // your cookie name
         return refresh.expiresDate.map { $0 > .now } ?? true

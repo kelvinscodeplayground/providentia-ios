@@ -13,7 +13,7 @@ struct ContentView: View {
                 ProgressView()
             } else if needInit {
                 NeedInitView()
-            } else if showLogin || !authUserStore.isLoggedIn {
+            } else if showLogin {
                 LoginView()
             } else {
                 TabView {
