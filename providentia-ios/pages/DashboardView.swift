@@ -53,6 +53,12 @@ struct DashboardView: View {
 
                     Text("Forecast").font(.title).frame(maxWidth: .infinity, alignment: .leading)
                         .padding(.top, 12)
+
+                    VStack {
+                        Spacer()
+                        Text("Coming soon!").font(.title2).foregroundStyle(.secondary)
+                        Spacer()
+                    }.frame(maxWidth: .infinity)
                 }
                 .navigationTitle("Dashboard")
                 .sheet(isPresented: isSheetPresented) {
