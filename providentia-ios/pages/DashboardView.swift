@@ -21,36 +21,50 @@ struct DashboardView: View {
 
     var body: some View {
         NavigationStack {
-            VStack {
+            ScrollView {
                 VStack {
-                    HStack {
-                        Text("Total: ")
-                        Text(overviewData?.total.formatted() ?? "-")
+                    Grid {
+                        GridRow {
+                            StatsCard(
+                                label: "Total Gems", amount: overviewData?.total ?? 0, colour: .blue
+                            )
+                            StatsCard(
+                                label: "Free Gems", amount: overviewData?.free ?? 0, colour: .indigo
+                            )
+                        }
+                        GridRow {
+                            StatsCard(
+                                label: "Paid Gems", amount: overviewData?.paid ?? 0, colour: .mint)
+                            StatsCard(
+                                label: "Total Pull", amount: overviewData?.pullCount ?? 0,
+                                colour: .teal)
+                        }
+                        GridRow {
+                            StatsCard(
+                                label: "Daily Avg", amount: overviewData?.linearAvg ?? 0,
+                                colour: .yellow)
+                            StatsCard(
+                                label: "Mnthly Avg", amount: overviewData?.monthlyAvg ?? 0,
+                                colour: .orange)
+                        }
                     }
 
-                    HStack {
-                        Text("Free: ")
-                        Text(overviewData?.free.formatted() ?? "-")
-                    }
+                    Spacer()
 
-                    HStack {
-                        Text("Paid: ")
-                        Text(overviewData?.paid.formatted() ?? "-")
-                    }
+                    Text("Forecast").font(.title).frame(maxWidth: .infinity, alignment: .leading)
+                        .padding(.top, 12)
                 }
-
-                Spacer()
-            }
-            .navigationTitle("Dashboard")
-            .sheet(isPresented: isSheetPresented) {
-                sheetContent
-                    .frame(maxWidth: .infinity)
-                    .presentationDetents([.height(200)])
-                    .presentationDragIndicator(loadState == .loading ? .hidden : .visible)
-                    .interactiveDismissDisabled(loadState == .loading)
-            }
-            .task {
-                await loadOverview()
+                .navigationTitle("Dashboard")
+                .sheet(isPresented: isSheetPresented) {
+                    sheetContent
+                        .frame(maxWidth: .infinity)
+                        .presentationDetents([.height(200)])
+                        .presentationDragIndicator(loadState == .loading ? .hidden : .visible)
+                        .interactiveDismissDisabled(loadState == .loading)
+                }
+                .task {
+                    await loadOverview()
+                }
             }
         }
     }

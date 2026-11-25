@@ -14,68 +14,10 @@
             filePath = "providentia-ios/pages/DashboardView.swift"
             startingColumnNumber = "9223372036854775807"
             endingColumnNumber = "9223372036854775807"
-            startingLineNumber = "87"
-            endingLineNumber = "87"
-            landmarkName = "loadOverview()"
-            landmarkType = "7">
-            <Locations>
-               <Location
-                  uuid = "7F8EEFD0-10AA-49CF-B1F6-AA4637E77069 - a50688e05ad968b4"
-                  shouldBeEnabled = "Yes"
-                  ignoreCount = "0"
-                  continueAfterRunningActions = "No"
-                  symbolName = "(1) suspend resume partial function for providentia_ios.DashboardView.loadOverview() async -&gt; ()"
-                  moduleName = "providentia-ios.debug.dylib"
-                  usesParentBreakpointCondition = "Yes"
-                  urlString = "file:///Users/kelvin/Documents/side-projects/providentia-ios/providentia-ios/pages/DashboardView.swift"
-                  startingColumnNumber = "9223372036854775807"
-                  endingColumnNumber = "9223372036854775807"
-                  startingLineNumber = "87"
-                  endingLineNumber = "87">
-               </Location>
-               <Location
-                  uuid = "7F8EEFD0-10AA-49CF-B1F6-AA4637E77069 - e577c2f0612e07b8"
-                  shouldBeEnabled = "Yes"
-                  ignoreCount = "0"
-                  continueAfterRunningActions = "No"
-                  symbolName = "(2) await resume partial function for providentia_ios.DashboardView.loadOverview() async -&gt; ()"
-                  moduleName = "providentia-ios.debug.dylib"
-                  usesParentBreakpointCondition = "Yes"
-                  urlString = "file:///Users/kelvin/Documents/side-projects/providentia-ios/providentia-ios/pages/DashboardView.swift"
-                  startingColumnNumber = "9223372036854775807"
-                  endingColumnNumber = "9223372036854775807"
-                  startingLineNumber = "87"
-                  endingLineNumber = "87">
-               </Location>
-               <Location
-                  uuid = "7F8EEFD0-10AA-49CF-B1F6-AA4637E77069 - d590905aaeabf0c8"
-                  shouldBeEnabled = "Yes"
-                  ignoreCount = "0"
-                  continueAfterRunningActions = "No"
-                  symbolName = "(3) suspend resume partial function for providentia_ios.DashboardView.loadOverview() async -&gt; ()"
-                  moduleName = "providentia-ios.debug.dylib"
-                  usesParentBreakpointCondition = "Yes"
-                  urlString = "file:///Users/kelvin/Documents/side-projects/providentia-ios/providentia-ios/pages/DashboardView.swift"
-                  startingColumnNumber = "9223372036854775807"
-                  endingColumnNumber = "9223372036854775807"
-                  startingLineNumber = "87"
-                  endingLineNumber = "87">
-               </Location>
-               <Location
-                  uuid = "7F8EEFD0-10AA-49CF-B1F6-AA4637E77069 - 2269947655453cce"
-                  shouldBeEnabled = "Yes"
-                  ignoreCount = "0"
-                  continueAfterRunningActions = "No"
-                  symbolName = "(4) suspend resume partial function for providentia_ios.DashboardView.loadOverview() async -&gt; ()"
-                  moduleName = "providentia-ios.debug.dylib"
-                  usesParentBreakpointCondition = "Yes"
-                  urlString = "file:///Users/kelvin/Documents/side-projects/providentia-ios/providentia-ios/pages/DashboardView.swift"
-                  startingColumnNumber = "9223372036854775807"
-                  endingColumnNumber = "9223372036854775807"
-                  startingLineNumber = "87"
-                  endingLineNumber = "87">
-               </Location>
-            </Locations>
+            startingLineNumber = "89"
+            endingLineNumber = "89"
+            landmarkName = "sheetContent"
+            landmarkType = "24">
          </BreakpointContent>
       </BreakpointProxy>
       <BreakpointProxy
@@ -88,9 +30,9 @@
             filePath = "providentia-ios/pages/DashboardView.swift"
             startingColumnNumber = "9223372036854775807"
             endingColumnNumber = "9223372036854775807"
-            startingLineNumber = "100"
-            endingLineNumber = "100"
-            landmarkName = "fetchOverviewData()"
+            startingLineNumber = "102"
+            endingLineNumber = "102"
+            landmarkName = "loadOverview()"
             landmarkType = "7">
          </BreakpointContent>
       </BreakpointProxy>
