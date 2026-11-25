@@ -4,6 +4,7 @@ struct DashboardView: View {
     @Environment(AuthUserStore.self) private var authUserStore
     @State private var loadState: LoadState = .idle
     @State private var overviewData: OverviewApiResponse? = nil
+    @State private var isAlertBoxPresented: Bool = false
 
     private enum LoadState: Equatable {
         case idle
@@ -70,6 +71,23 @@ struct DashboardView: View {
                 }
                 .task {
                     await loadOverview()
+                }
+            }
+        }
+        .sheet(isPresented: $isAlertBoxPresented) {
+            VStack(spacing: 12) {
+                Text("Add Gems").font(.title)
+                Text("This feature is coming soon!").font(.title2).foregroundStyle(.secondary)
+                Button("Dismiss") { isAlertBoxPresented = false }
+                    .buttonStyle(.borderedProminent)
+            }
+        }
+        .toolbar {
+            ToolbarItem(placement: .topBarTrailing) {
+                Button {
+                    isAlertBoxPresented = true
+                } label: {
+                    Image(systemName: "plus")
                 }
             }
         }
