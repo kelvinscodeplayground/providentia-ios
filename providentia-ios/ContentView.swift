@@ -5,7 +5,6 @@ struct ContentView: View {
     @State private var isCheckingHealth: Bool = false
     @State private var needInit: Bool = false
     @State private var showLogin: Bool = false
-    
 
     var body: some View {
         Group {
@@ -35,7 +34,7 @@ struct ContentView: View {
             }
         }
         .onChange(of: authUserStore.isLoggedIn) { _, isLoggedIn in
-            if !isLoggedIn { showLogin = true }
+            showLogin = !isLoggedIn
         }
     }
 
